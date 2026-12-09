@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="620" viewBox="0 0 600 620">
+ <defs>
+  <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0313a"/><stop offset="1" stop-color="#b3131c"/></linearGradient>
+  <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5121b"/><stop offset="1" stop-color="#7a0910"/></linearGradient>
+  <linearGradient id="lt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#e3242d"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#f5c842"/><stop offset=".7" stop-color="#d49a12"/><stop offset="1" stop-color="#a8740a"/></linearGradient>
+  <linearGradient id="goldD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b030"/><stop offset="1" stop-color="#8a5e06"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#2a0010" flood-opacity=".35"/></filter>
+  <clipPath id="lidtop"><polygon points="60,270 300,212 540,270 300,330"/></clipPath>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z"/></symbol>
+ </defs>
+ <ellipse cx="300" cy="300" rx="290" ry="290" fill="url(#glow)"/>
+ <ellipse cx="305" cy="575" rx="235" ry="26" fill="#3a0018" opacity=".35" filter="url(#soft)"/>
+ <g filter="url(#ds)">
+  <!-- body -->
+  <polygon points="80,305 300,360 300,565 80,505" fill="url(#fl)"/>
+  <polygon points="300,360 520,305 520,505 300,565" fill="url(#fr)"/>
+  <polygon points="168,327 212,338 212,541 168,529" fill="url(#gold)"/>
+  <polygon points="388,338 432,327 432,525 388,537" fill="url(#goldD)"/>
+  <!-- lid -->
+  <polygon points="60,270 300,330 300,377 60,313" fill="#e52a33"/>
+  <polygon points="300,330 540,270 540,313 300,377" fill="#9e0f18"/>
+  <polygon points="168,297 212,308 212,352 168,341" fill="url(#gold)"/>
+  <polygon points="388,308 432,297 432,341 388,352" fill="url(#goldD)"/>
+  <polygon points="60,270 300,212 540,270 300,330" fill="url(#lt)"/>
+  <g clip-path="url(#lidtop)">
+   <line x1="180" y1="241" x2="420" y2="300" stroke="url(#gold)" stroke-width="44"/>
+   <line x1="420" y1="241" x2="180" y2="300" stroke="url(#gold)" stroke-width="44"/>
+  </g>
+  <!-- edge highlights -->
+  <polyline points="60,270 300,330 540,270" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/>
+  <line x1="300" y1="377" x2="300" y2="565" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <!-- bow -->
+  <path d="M300,262 C250,250 205,170 228,150 C252,130 292,205 300,262Z" fill="url(#gold)"/>
+  <path d="M300,262 C350,250 395,170 372,150 C348,130 308,205 300,262Z" fill="url(#goldD)"/>
+  <path d="M300,262 C240,262 160,215 175,188 C190,162 270,222 300,262Z" fill="url(#goldD)"/>
+  <path d="M300,262 C360,262 440,215 425,188 C410,162 330,222 300,262Z" fill="url(#gold)"/>
+  <path d="M292,262 C280,300 250,330 228,345 L248,350 C268,333 292,305 300,268Z" fill="url(#goldD)"/>
+  <path d="M308,262 C320,300 352,330 374,345 L354,350 C334,333 308,305 300,268Z" fill="url(#gold)"/>
+  <ellipse cx="300" cy="258" rx="26" ry="20" fill="url(#gold)" stroke="#a8740a" stroke-width="2"/>
+  <ellipse cx="292" cy="252" rx="9" ry="5" fill="#fff6d0" opacity=".8"/>
+ </g>
+ <!-- sparkles and confetti -->
+ <g fill="#fff3b8">
+  <use href="#spark" x="20" y="120" width="56" height="56"/>
+  <use href="#spark" x="500" y="90" width="70" height="70"/>
+  <use href="#spark" x="540" y="390" width="40" height="40"/>
+  <use href="#spark" x="30" y="420" width="34" height="34"/>
+  <use href="#spark" x="430" y="20" width="30" height="30"/>
+ </g>
+ <g fill="#ffffff"><use href="#spark" x="120" y="40" width="40" height="40"/><use href="#spark" x="560" y="210" width="26" height="26"/></g>
+ <g>
+  <rect x="80" y="210" width="14" height="7" rx="2" fill="#ffd23f" transform="rotate(30 87 213)"/>
+  <rect x="470" y="200" width="14" height="7" rx="2" fill="#ffffff" transform="rotate(-20 477 203)"/>
+  <rect x="560" y="320" width="14" height="7" rx="2" fill="#ffd23f" transform="rotate(50 567 323)"/>
+  <rect x="25" y="340" width="14" height="7" rx="2" fill="#ffffff" transform="rotate(-40 32 343)"/>
+  <circle cx="200" cy="90" r="6" fill="#ffd23f"/><circle cx="395" cy="120" r="5" fill="#fff"/>
+  <circle cx="55" cy="250" r="5" fill="#fff"/><circle cx="575" cy="470" r="6" fill="#ffd23f"/>
+ </g>
+</svg>
