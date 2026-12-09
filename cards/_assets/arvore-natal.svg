@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="660" viewBox="0 0 600 660">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fae5a"/><stop offset="1" stop-color="#0e6b33"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f9a4c"/><stop offset=".55" stop-color="#16803d"/><stop offset="1" stop-color="#0a5527"/></linearGradient>
+  <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5a3615"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".4" stop-color="#f5c842"/><stop offset="1" stop-color="#b07a0a"/></linearGradient>
+  <radialGradient id="red" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a8e"/><stop offset=".45" stop-color="#e3202b"/><stop offset="1" stop-color="#8f0a12"/></radialGradient>
+  <radialGradient id="gb" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#f2c230"/><stop offset="1" stop-color="#a06c06"/></radialGradient>
+  <radialGradient id="wb" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e9e4f5"/><stop offset="1" stop-color="#a99cc4"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff6c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".4" stop-color="#ffe27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#2a0010" flood-opacity=".35"/></filter>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z"/></symbol>
+  <g id="ornR"><circle r="17" fill="url(#red)"/><rect x="-5" y="-22" width="10" height="7" rx="2" fill="url(#gold)"/></g>
+  <g id="ornG"><circle r="15" fill="url(#gb)"/><rect x="-5" y="-20" width="10" height="7" rx="2" fill="#d9d9d9"/></g>
+  <g id="ornW"><circle r="13" fill="url(#wb)"/><rect x="-4" y="-17" width="8" height="6" rx="2" fill="url(#gold)"/></g>
+ </defs>
+ <ellipse cx="300" cy="330" rx="295" ry="320" fill="url(#glow)"/>
+ <ellipse cx="300" cy="628" rx="230" ry="22" fill="#3a0018" opacity=".35" filter="url(#soft)"/>
+ <g filter="url(#ds)">
+  <rect x="272" y="520" width="56" height="70" rx="6" fill="url(#trunk)"/>
+  <!-- tiers -->
+  <path d="M300,300 L520,540 Q300,575 80,540 Z" fill="url(#g2)"/>
+  <path d="M300,215 L480,430 Q300,465 120,430 Z" fill="url(#g1)"/>
+  <path d="M300,135 L440,320 Q300,350 160,320 Z" fill="url(#g2)"/>
+  <path d="M300,70 L395,215 Q300,240 205,215 Z" fill="url(#g1)"/>
+  <!-- tier rims (snowy highlight) -->
+  <path d="M80,540 Q300,575 520,540" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="4"/>
+  <path d="M120,430 Q300,465 480,430" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="4"/>
+  <path d="M160,320 Q300,350 440,320" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="4"/>
+  <path d="M205,215 Q300,240 395,215" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="4"/>
+  <!-- garlands -->
+  <path d="M232,190 Q300,225 370,180" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M190,295 Q310,345 425,285" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M150,405 Q300,460 465,395" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M112,515 Q310,575 505,505" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <!-- ornaments -->
+  <use href="#ornR" x="262" y="160"/><use href="#ornG" x="345" y="200"/>
+  <use href="#ornW" x="225" y="270"/><use href="#ornR" x="330" y="300"/><use href="#ornG" x="405" y="300"/>
+  <use href="#ornG" x="180" y="385"/><use href="#ornR" x="268" y="420"/><use href="#ornW" x="370" y="410"/><use href="#ornR" x="445" y="400"/>
+  <use href="#ornR" x="140" y="500"/><use href="#ornW" x="225" y="530"/><use href="#ornG" x="320" y="535"/><use href="#ornR" x="410" y="520"/><use href="#ornW" x="480" y="505"/>
+  <!-- lights -->
+  <g>
+   <circle cx="300" cy="120" r="16" fill="url(#lamp)"/><circle cx="215" cy="235" r="16" fill="url(#lamp)"/><circle cx="385" cy="240" r="16" fill="url(#lamp)"/>
+   <circle cx="300" cy="370" r="16" fill="url(#lamp)"/><circle cx="160" cy="455" r="16" fill="url(#lamp)"/><circle cx="440" cy="460" r="16" fill="url(#lamp)"/>
+   <circle cx="250" cy="345" r="14" fill="url(#lamp)"/><circle cx="365" cy="480" r="14" fill="url(#lamp)"/><circle cx="190" cy="555" r="14" fill="url(#lamp)"/>
+  </g>
+  <!-- star -->
+  <path d="M300,18 L313,52 L349,53 L321,75 L331,110 L300,90 L269,110 L279,75 L251,53 L287,52 Z" fill="url(#gold)" stroke="#a8740a" stroke-width="2"/>
+  <!-- presents at the base -->
+  <rect x="150" y="560" width="90" height="70" rx="4" fill="url(#red)"/><rect x="186" y="560" width="18" height="70" fill="url(#gold)"/><rect x="150" y="585" width="90" height="16" fill="url(#gold)"/>
+  <rect x="370" y="575" width="80" height="55" rx="4" fill="#f4f1fb"/><rect x="401" y="575" width="16" height="55" fill="#e3202b"/><rect x="370" y="595" width="80" height="14" fill="#e3202b"/>
+  <path d="M195,560 C175,535 160,548 178,560 Z M195,560 C215,535 230,548 212,560 Z" fill="url(#gold)"/>
+  <path d="M409,575 C392,553 380,565 395,575 Z M409,575 C426,553 438,565 423,575 Z" fill="#e3202b"/>
+ </g>
+ <g fill="#fff3b8">
+  <use href="#spark" x="40" y="120" width="54" height="54"/><use href="#spark" x="500" y="90" width="66" height="66"/>
+  <use href="#spark" x="535" y="360" width="38" height="38"/><use href="#spark" x="30" y="380" width="34" height="34"/>
+ </g>
+ <g fill="#ffffff"><use href="#spark" x="150" y="40" width="34" height="34"/><use href="#spark" x="440" y="30" width="26" height="26"/>
+  <circle cx="95" cy="250" r="5"/><circle cx="520" cy="250" r="6"/><circle cx="60" cy="300" r="4"/><circle cx="555" cy="470" r="5"/><circle cx="420" cy="140" r="4"/><circle cx="170" cy="150" r="4"/></g>
+</svg>
