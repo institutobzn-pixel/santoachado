@@ -1,97 +1,276 @@
-import sys, numpy as np
-# Uso: python3 card.py "14/12 - 20h" "Linha 1|Linha 2" saida.jpg [tamanho_fonte_itens=43] [espacamento_data=3]
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-DATE = sys.argv[1]; LINES = sys.argv[2].split('|'); OUT = sys.argv[3]
-im = Image.open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', '_modelo', 'modelo-live.jpg')).convert('RGB')
-a = np.asarray(im).astype(np.float64)
+"""Gera o card da live do Santo Achado a partir do modelo (print do story).
 
-# --- 1. erase region with harmonic (Laplace) fill + grain ---
-X0, X1, Y0, Y1 = 205, 1215, 545, 916
-def blur(arr, r):
-    return np.asarray(Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float64)
-smooth = blur(a, 6)
-def laplace_fill(base, x0, x1, y0, y1):
-    reg = base[y0-1:y1+1, x0-1:x1+1].copy()
-    # init with vertical linear interpolation
-    top, bot = reg[0], reg[-1]
-    h = reg.shape[0]
-    t = np.linspace(0, 1, h)[:, None, None]
-    reg[1:-1] = (top*(1-t) + bot*t)[1:-1]
-    # multiscale: coarse solve
-    for scale in (8, 4, 2, 1):
-        if scale > 1:
-            hh, ww = reg.shape[0]//scale, reg.shape[1]//scale
-            small = np.asarray(Image.fromarray(np.clip(reg,0,255).astype(np.uint8)).resize((ww, hh), Image.BILINEAR)).astype(np.float64)
-            # fix boundary from downscaled original boundary
-            for _ in range(1500 // scale + 200):
-                inner = (small[:-2,1:-1]+small[2:,1:-1]+small[1:-1,:-2]+small[1:-1,2:])/4
-                small[1:-1,1:-1] = inner
-            up = np.asarray(Image.fromarray(np.clip(small,0,255).astype(np.uint8)).resize((reg.shape[1], reg.shape[0]), Image.BILINEAR)).astype(np.float64)
-            reg[1:-1,1:-1] = up[1:-1,1:-1]
-        else:
-            for _ in range(400):
-                reg[1:-1,1:-1] = (reg[:-2,1:-1]+reg[2:,1:-1]+reg[1:-1,:-2]+reg[1:-1,2:])/4
-    return reg[1:-1,1:-1]
-fill = laplace_fill(smooth, X0, X1, Y0, Y1)
-# grain: synthesize noise matching the model's grain (lum std ~7.4, ~1.2px correlation)
-rng = np.random.default_rng(14)
-H, W = Y1-Y0, X1-X0
+Remove: textos do meio, data, preços, bolinhas de repost do Instagram e as
+faixas pretas do print. Escreve: itens, data e a frase grande no lugar dos preços.
+
+Uso: python3 card2.py "14/12 - 20h" saida.jpg
+"""
+import os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODELO = os.environ.get('MODELO', os.path.join(HERE, '..', '_modelo', 'modelo-live.jpg'))
+DATE = sys.argv[1]
+OUT = sys.argv[2]
+ITEMS = os.environ.get('ITENS', 'Vestidos, bermudas, saias, blazers|e muito mais!').split('|')
+BIG = os.environ.get('FRASE', 'LIVE DE|PREÇOS|MISTOS|COM SORTEIO|DE BRINDE!').split('|')
+BOLD = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+BLACK = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
+
+im = Image.open(MODELO).convert('RGB')
+a = np.asarray(im).astype(np.float64)
+H, W = a.shape[:2]
+orig = a.copy()
+rng = np.random.default_rng(1412)
+filled = np.zeros((H, W), bool)          # pixels reconstructed (get grain later)
+grain_std = np.zeros((H, W))
+
+
+def gblur(arr, r):
+    return np.asarray(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float64)
+
+
+def circle(cx, cy, r):
+    yy, xx = np.mgrid[0:H, 0:W]
+    return (xx - cx) ** 2 + (yy - cy) ** 2 <= r * r
+
+M_MID = np.zeros((H, W), bool); M_MID[545:916, 205:1215] = True
+M_PRICE = np.zeros((H, W), bool); M_PRICE[932:1510, 730:1078] = True
+M_AV23 = circle(320, 1441, 71) | circle(366, 1479, 38) | circle(476, 1487, 71) | circle(520.5, 1525.5, 38)
+M_AV1 = circle(101, 1486, 71) | circle(147.5, 1525, 38)
+ERASE = M_MID | M_PRICE | M_AV23 | M_AV1
+def dilate(m, r):
+    return np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * r + 1))) > 0
+VALID = ~dilate(ERASE, 3)
+U_MID, U_PRICE, U_AV23, U_AV1 = (dilate(m, 4) for m in (M_MID, M_PRICE, M_AV23, M_AV1))
+
+def gblur_f(arr, r):
+    return np.stack([_blur1(arr[..., c], r) for c in range(arr.shape[2])], axis=2)
+def _blur1(z, sig):
+    r = int(3 * sig) + 1; k = np.exp(-np.arange(-r, r + 1) ** 2 / (2 * sig * sig)); k /= k.sum()
+    zp = np.pad(z, r, mode='edge')
+    zp = np.apply_along_axis(lambda v: np.convolve(v, k, 'valid'), 0, zp)
+    return np.apply_along_axis(lambda v: np.convolve(v, k, 'valid'), 1, zp)
+num = gblur_f(a * VALID[..., None], 6)
+den = _blur1(VALID.astype(float), 6)
+smooth = np.where(den[..., None] > 0.05, num / np.maximum(den, 1e-9)[..., None], a)
+noise = (a - smooth).mean(2)
+
+
+def harmonic(img, unknown, valid, iters=300):
+    """Fill `unknown` pixels by harmonic interpolation from `valid` neighbours (masked pyramid + Jacobi)."""
+    h, w = unknown.shape
+    if min(h, w) <= 12:
+        u = img.copy()
+        u[unknown] = img[valid & ~unknown].mean(0) if (valid & ~unknown).any() else 128
+    else:
+        h2, w2 = h // 2 * 2, w // 2 * 2
+        def down(m, f):
+            return f(m[:h2:2, :w2:2], m[1:h2:2, :w2:2], m[:h2:2, 1:w2:2], m[1:h2:2, 1:w2:2])
+        kv = (valid & ~unknown).astype(float)
+        num = down(img * kv[..., None], lambda p, q, r, s: p + q + r + s)
+        den = down(kv, lambda p, q, r, s: p + q + r + s)
+        small = num / np.maximum(den, 1e-9)[..., None]
+        uk_s = den < 0.5
+        va_s = down(valid | unknown, lambda p, q, r, s: p | q | r | s)
+        sol = harmonic(small, uk_s, va_s, iters)
+        up = np.repeat(np.repeat(sol, 2, 0), 2, 1)
+        u = img.copy()
+        upf = np.zeros_like(img); upf[:h2, :w2] = up
+        upf[h2:, :w2] = up[-1:, :]; upf[:, w2:] = upf[:, w2 - 1:w2]
+        u[unknown] = upf[unknown]
+    wgt = (valid | unknown).astype(float)
+    pad = lambda z: np.pad(z, ((1, 1), (1, 1)) + ((0, 0),) * (z.ndim - 2), mode='edge')
+    wp = pad(wgt)
+    wn = [wp[:-2, 1:-1], wp[2:, 1:-1], wp[1:-1, :-2], wp[1:-1, 2:]]
+    ws = sum(wn); ws = np.maximum(ws, 1e-9)
+    for _ in range(iters):
+        up_ = pad(u)
+        nb = [up_[:-2, 1:-1], up_[2:, 1:-1], up_[1:-1, :-2], up_[1:-1, 2:]]
+        avg = sum(n_ * w_[..., None] for n_, w_ in zip(nb, wn)) / ws[..., None]
+        u[unknown] = avg[unknown]
+    return u
+
+
+def local_grain(mask, extra=None):
+    """Grain level from a ring of clean original pixels around the mask."""
+    r = dilate(mask, 24) & ~dilate(mask, 6) & VALID
+    if extra is not None: r &= extra
+    v = noise[r]
+    return 1.4826 * np.median(np.abs(v - np.median(v)))
+
+
+def mad(v):
+    return 1.4826 * np.median(np.abs(v - np.median(v))) if v.size > 20 else 0.0
+
+
+def row_grain(y0, y1, strips):
+    """Grain std per row, measured in clean strips beside the region (grain varies with height)."""
+    out = np.zeros(H)
+    for y in range(y0, y1):
+        vals = []
+        for (sx0, sx1) in strips:
+            blk = noise[max(0, y - 20):y + 21, sx0:sx1]; ok = VALID[max(0, y - 20):y + 21, sx0:sx1]
+            vals.append(blk[ok])
+        out[y] = mad(np.concatenate(vals))
+    return out
+
+
+def local_smooth(box, valid_local, sig=4):
+    x0, y0, x1, y1 = box
+    v = valid_local
+    num = gblur_f(orig[y0:y1, x0:x1] * v[..., None], sig)
+    den = _blur1(v.astype(float), sig)
+    return np.where(den[..., None] > 1e-3, num / np.maximum(den, 1e-9)[..., None], orig[y0:y1, x0:x1])
+
+
+def fill_region(box, unknown_local, valid_local=None, grain=None, grain_extra=None):
+    x0, y0, x1, y1 = box
+    if valid_local is None:
+        valid_local = np.ones_like(unknown_local)
+        sub = smooth[y0:y1, x0:x1].copy()
+    else:
+        sub = local_smooth(box, valid_local & ~unknown_local)
+    sol = harmonic(sub, unknown_local, valid_local)
+    a[y0:y1, x0:x1][unknown_local] = sol[unknown_local]
+    full = np.zeros((H, W), bool); full[y0:y1, x0:x1] = unknown_local
+    filled[full] = True
+    if grain is None:
+        grain_std[full] = local_grain(full, grain_extra)
+    else:
+        grain_std[full] = np.broadcast_to(grain[:, None], (H, W))[full]
+
+
+# ---------- 1. middle text + date ----------
+fill_region((195, 535, 1225, 926), U_MID[535:926, 195:1225], grain=row_grain(545, 916, [(180, 203), (1220, 1252)]))
+
+# ---------- 2. prices ----------
+fill_region((720, 922, 1088, 1520), U_PRICE[922:1520, 720:1088], grain=row_grain(932, 1510, [(645, 726), (1084, 1252)]))
+
+# ---------- 3. repost avatars 2 and 3 (over background / hand edge) ----------
+box = (230, 1350, 620, 1584)
+x0, y0, x1, y1 = box
+loc = orig[y0:y1, x0:x1]
+mx, mn = loc.max(2), loc.min(2)
+bg_like = ((mx - mn) / np.maximum(mx, 1) > 0.40) & (loc[..., 1] < 185) & (mx > 210)   # saturated orange/pink, not skin/handle
+unk = U_AV23[y0:y1, x0:x1]
+yy_, xx_ = np.mgrid[y0:y1, x0:x1]
+bg_like &= ~(((xx_ < 342) & (yy_ < 1428)) | (xx_ < 272))   # keep the hand/arm out of the boundary
+bgfull = np.zeros((H, W), bool); bgfull[y0:y1, x0:x1] = bg_like
+fill_region(box, unk, (bg_like & VALID[y0:y1, x0:x1]) | unk, grain_extra=bgfull)
+
+# ---------- 4. avatar 1 (over the gold sidebar + left edge of the arm) ----------
+a1 = U_AV1
+ys, xs = np.where(a1)
+X0, X1, Y0, Y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+bx0, by0, bx1, by1 = 0, 1380, 215, 1584
+loc = orig[by0:by1, bx0:bx1]
+textpx = dilate((orig[..., 2] > 205) & ((orig[..., 0] - orig[..., 2]) < 35), 2)[by0:by1, bx0:bx1]
+gold = ~textpx & (np.arange(bx0, bx1)[None, :] < 140)
+unk = a1[by0:by1, bx0:bx1]
+gv = gold & VALID[by0:by1, bx0:bx1]
+gsol = harmonic(local_smooth((bx0, by0, bx1, by1), gv & ~unk), unk, gv | unk)
+recon = np.zeros_like(a); recon[by0:by1, bx0:bx1] = gsol
+# arm: skin = low r-b. find its left edge just above and just below the mask, interpolate the edge in y
+skin = ((orig[..., 0] - orig[..., 2]) < 85) & (orig.mean(2) > 140) & (orig[..., 2] < 200)
+def edge_at(y):
+    row = skin[y, 140:240]
+    idx = np.where(row)[0]
+    return 140 + idx.min() if idx.size else None
+yt = Y0 - 3
+while edge_at(yt) is None or edge_at(yt) > 175: yt -= 1
+yb = Y1 + 2
+et, eb = edge_at(yt), edge_at(yb)
+def edge(y):
+    f = (y - yt) / (yb - yt)
+    return et * (1 - f) + eb * f
+skin_s = np.zeros_like(a)
+skin_s[by0:by1, bx0:bx1] = local_smooth((bx0, by0, bx1, by1), skin[by0:by1, bx0:bx1] & VALID[by0:by1, bx0:bx1], 2)
+for x in range(X0, X1):
+    yy = np.where(a1[:, x])[0]
+    if yy.size == 0:
+        continue
+    t, b = yy.min() - 2, yy.max() + 2
+    xt = int(max(x, edge(t) + 3)); xb = int(max(x, edge(b) + 3))
+    top = skin_s[t - 1:t + 2, xt].mean(0); bot = skin_s[b:b + 3, xb].mean(0)
+    for y in yy:
+        e = edge(y)
+        if x < e - 1.5:
+            continue
+        f = (y - t) / (b - t)
+        sc = top * (1 - f) + bot * f
+        w = np.clip(x - e + 1.5, 0, 1)        # 1-2px antialiased edge
+        recon[y, x] = recon[y, x] * (1 - w) + sc * w
+a[a1] = recon[a1]
+filled[a1] = True
+grain_std[a1] = mad(noise[1300:1583, 3:30][VALID[1300:1583, 3:30]])
+
+# restore the "@s" of the vertical @santoachadobzn text, copied from the repetition above (period 595px)
+P = 595
+Bc = orig[..., 2]
+src = np.clip((Bc[Y0 - P:Y1 - P, X0:X1] - 25) / 215, 0, 1)        # white text on black -> alpha
+src[:, 135 - X0:] = 0                                              # text column only
+alpha = np.zeros((H, W)); alpha[Y0:Y1, X0:X1] = src
+alpha *= a1
+textcol = np.array([238, 236, 232.])
+a = a * (1 - alpha[..., None]) + textcol * alpha[..., None]
+
+# ---------- 5. grain on all reconstructed pixels ----------
 def gblur2d(z, sig):
-    r = int(3*sig)+1; k = np.exp(-np.arange(-r, r+1)**2/(2*sig*sig)); k/=k.sum()
+    r = int(3 * sig) + 1; k = np.exp(-np.arange(-r, r + 1) ** 2 / (2 * sig * sig)); k /= k.sum()
     z = np.apply_along_axis(lambda v: np.convolve(v, k, 'same'), 0, z)
     return np.apply_along_axis(lambda v: np.convolve(v, k, 'same'), 1, z)
-lum = gblur2d(rng.standard_normal((H, W)), 1.2); lum *= 7.4/lum.std()
-tile = np.repeat(lum[..., None], 3, axis=2)
-for c, sd in enumerate((2.6, 2.0, 0.9)):
-    ch = gblur2d(rng.standard_normal((H, W)), 1.2); tile[..., c] += ch*sd/ch.std()
-new = fill + tile
-# feather edges of the patch into original
-mask = np.ones((H, W))
-f = 6
-for k in range(f):
-    w = (k+1)/(f+1)
-    mask[k,:] = np.minimum(mask[k,:], w); mask[-1-k,:] = np.minimum(mask[-1-k,:], w)
-    mask[:,k] = np.minimum(mask[:,k], w); mask[:,-1-k] = np.minimum(mask[:,-1-k], w)
-a[Y0:Y1, X0:X1] = a[Y0:Y1, X0:X1]*(1-mask[...,None]) + new*mask[...,None]
-base = Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
+g = gblur2d(rng.standard_normal((H, W)), 1.2); g /= g.std()
+a = a + (g * grain_std * filled)[..., None] * (1 - alpha[..., None])
+base = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
+print('arm edge', (yt, et), (yb, eb))
 
-# --- 2. text with drop shadows ---
-def draw_text(img, items, shadow_off, shadow_blur, shadow_alpha):
+
+# ---------- 6. text ----------
+def layer_text(img, items, shadow_off, shadow_blur, shadow_alpha, stroke=0):
     sh = Image.new('L', img.size, 0); ds = ImageDraw.Draw(sh)
-    tx = Image.new('RGBA', img.size, (0,0,0,0)); dt = ImageDraw.Draw(tx)
-    for (xy, txt, font, color, spacing) in items:
-        x, y = xy
+    tx = Image.new('RGBA', img.size, (0, 0, 0, 0)); dt = ImageDraw.Draw(tx)
+    for (x, y), txt, font, color, spacing in items:
         for ch in txt:
-            ds.text((x+shadow_off[0], y+shadow_off[1]), ch, font=font, fill=255)
-            dt.text((x, y), ch, font=font, fill=color)
+            ds.text((x + shadow_off[0], y + shadow_off[1]), ch, font=font, fill=255, stroke_width=stroke)
+            dt.text((x, y), ch, font=font, fill=color, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
             x += font.getlength(ch) + spacing
-    sh = sh.filter(ImageFilter.GaussianBlur(shadow_blur)).point(lambda v: int(v*shadow_alpha))
-    shadow = Image.new('RGBA', img.size, (0,0,0,0)); shadow.putalpha(sh)
-    img = Image.alpha_composite(img, shadow)
-    return Image.alpha_composite(img, tx)
+    sh = sh.filter(ImageFilter.GaussianBlur(shadow_blur)).point(lambda v: int(v * shadow_alpha))
+    shadow = Image.new('RGBA', img.size, (0, 0, 0, 0)); shadow.putalpha(sh)
+    return Image.alpha_composite(Image.alpha_composite(img, shadow), tx)
 
-def width(txt, font, sp): return sum(font.getlength(c) for c in txt) + sp*(len(txt)-1)
 
-# items (Liberation Sans Bold ~ Arial/Helvetica Bold like the model)
-fi = ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf', int(sys.argv[4]) if len(sys.argv)>4 else 43)
+def tw(txt, font, sp):
+    return sum(font.getlength(c) for c in txt) + sp * (len(txt) - 1)
+
+
+# items, same style as the model (white, bold, soft shadow), 2 lines in the model's block
+fi = ImageFont.truetype(BOLD, 54)
 capt = fi.getbbox('C')[1]
-n = len(LINES)
-block_top, block_bot = 560, 686
-cap_h = fi.getbbox('C')[3]-capt
-if n == 1: tops=[(block_top+block_bot)//2-cap_h//2]
-else:
-    step = (block_bot - cap_h - block_top - 4) / (n-1)
-    tops=[round(block_top + i*step) for i in range(n)]
-items=[((224, t-capt), L, fi, (255,255,255,255), 0) for t,L in zip(tops, LINES)]
-base = draw_text(base, items, (2,3), 2.5, 0.45)
+tops = [560, 636][:len(ITEMS)]
+base = layer_text(base, [((224, t - capt), L, fi, (255, 255, 255, 255), 0) for t, L in zip(tops, ITEMS)], (2, 3), 2.5, 0.45)
 
-# date (Inter ExtraBold, tracked to span the same width as the model 229..1165)
-fd = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf', 153)
-b0 = fd.getbbox('0'); natural = width(DATE, fd, 0)
-first = fd.getbbox(DATE[0]); last = fd.getbbox(DATE[-1])
-ink = natural - first[0] - (fd.getlength(DATE[-1]) - last[2])
-sp = (1165-229 - ink) / (len(DATE)-1)
-sp = float(sys.argv[5]) if len(sys.argv)>5 else 3
-base = draw_text(base, [((229-first[0], 761-b0[1]), DATE, fd, (0,0,0,255), sp)], (4,5), 3.5, 0.5)
-base.convert('RGB').save(OUT, quality=95)
-print('spacing', sp)
+# date
+fd = ImageFont.truetype(BLACK, 153)
+b0 = fd.getbbox('0'); first = fd.getbbox(DATE[0])
+base = layer_text(base, [((229 - first[0], 761 - b0[1]), DATE, fd, (0, 0, 0, 255), 3)], (4, 5), 3.5, 0.5)
+
+# big phrase in the price style (white, thick black outline), right-aligned where the prices were
+RIGHT = 1222
+size = int(os.environ.get('FRASE_TAM', 100))
+fb = ImageFont.truetype(BOLD, size)
+sp = -2
+cap = fb.getbbox('E')
+step = int(os.environ.get('FRASE_PASSO', 124))
+top0 = int(os.environ.get('FRASE_TOPO', 958))
+big_items = []
+for i, L in enumerate(BIG):
+    w = tw(L, fb, sp)
+    big_items.append(((RIGHT - w, top0 + i * step - cap[1]), L, fb, (255, 255, 255, 255), sp))
+base = layer_text(base, big_items, (4, 5), 3, 0.55, stroke=6)
+
+# ---------- 7. crop the screenshot bars (keeps 4:5) ----------
+base = base.convert('RGB').crop((0, 19, W, 1585))
+base.save(OUT, quality=95)
+print('ok', base.size, 'grain', np.unique(grain_std.round(2)), [round(tw(L, fb, sp)) for L in BIG])
