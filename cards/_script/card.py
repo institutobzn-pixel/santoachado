@@ -160,6 +160,64 @@ bg_like &= ~(((xx_ < 342) & (yy_ < 1428)) | (xx_ < 272))   # keep the hand/arm o
 bgfull = np.zeros((H, W), bool); bgfull[y0:y1, x0:x1] = bg_like
 fill_region(box, unk, (bg_like & VALID[y0:y1, x0:x1]) | unk, grain_extra=bgfull)
 
+# ---------- 3b. rebuild the part of the hand that avatar 2 covered ----------
+# fingers repeat every ~34px downwards: ring finger = middle finger shifted, pinky = ring finger shifted
+def handness(img):
+    mx_, mn_ = img.max(-1), img.min(-1)
+    bg_ = ((mx_ - mn_) / np.maximum(mx_, 1) > 0.40) & (img[..., 1] < 185) & (mx_ > 210)
+    return (~bg_).astype(float)
+TC = circle(320.5, 1440, 67) | circle(366, 1478, 36)
+HX0, HY0, HX1, HY1 = 236, 1340, 352, 1516
+CL = orig.copy()
+AL = np.zeros((H, W)); AL[HY0:HY1, HX0:HX1] = handness(orig[HY0:HY1, HX0:HX1])
+AL[HY0:HY1, HX0:HX1] = _blur1(AL[HY0:HY1, HX0:HX1], 0.7)
+inC = TC.copy(); inC[:, HX1:] = False; inC[:HY0] = False; inC[HY1:] = False
+AL[inC] = 0
+for y in range(HY0, HY1):
+    xs_ = np.where(inC[y])[0]
+    if xs_.size == 0 or y >= 1420:
+        continue
+    dx, dy = -6, -34
+    CL[y, xs_] = CL[y + dy, xs_ + dx]
+    AL[y, xs_] = AL[y + dy, xs_ + dx]
+# palm edge below the pinky: smooth skin inside a hand contour, filled from the surrounding skin
+pm = Image.new('L', (W * 4, H * 4), 0)
+pts = [(335, 1416), (339, 1427), (335, 1440), (324, 1452), (309, 1463), (292, 1472), (278, 1478), (269, 1484), (266, 1494), (266, 1516), (236, 1516), (236, 1416)]
+ImageDraw.Draw(pm).polygon([(x * 4, y * 4) for x, y in pts], fill=255)
+pm = np.asarray(pm.resize((W, H), Image.LANCZOS)).astype(float) / 255
+P = inC & (np.arange(H)[:, None] >= 1420)
+# texture: real skin cloned from the wrist/heel of the hand (below and left of the palm)
+yy_p, xx_p = np.where(P)
+sy = np.clip(yy_p + 68, 0, 1584); sx = xx_p - 72
+CL[yy_p, xx_p] = orig[sy, sx] * 0.93
+edge_shade = 0.86 + 0.14 * np.clip((_blur1(pm, 4) - 0.5) * 2.2, 0, 1)
+yy2 = np.arange(H)[:, None] * np.ones((1, W))
+edge_shade *= 1 - 0.10 * np.clip(1 - (yy2 - 1420) / 6, 0, 1)   # soft crease under the pinky
+CL[P] *= edge_shade[P][:, None]
+AL[P] = pm[P]
+# continue the white handle (and its red tip) a few pixels into the old avatar area
+for y in range(1424, 1424):  # handle extension disabled (palm covers it)
+    row_in = np.where(inC[y])[0]
+    if row_in.size == 0:
+        continue
+    cl = row_in.min()
+    seg = CL[y, cl - 6:cl]
+    hl = ((seg[:, 2] > 160) & (seg.max(-1) - seg.min(-1) < 50)) | ((seg[:, 0] > 140) & (seg[:, 1] < 100))
+    if hl[-3:].all():
+        xh = int(round(263 + (y - 1424) * 0.08))
+        if xh > cl:
+            c = seg[-3:].mean(0)
+            CL[y, cl:xh] = c
+            AL[y, cl:xh] = 1.0
+# soften the cloned silhouette edges a little (no jaggies on the knuckles)
+sa = _blur1(AL[HY0:HY1, HX0:HX1], 0.6)
+AL[HY0:HY1, HX0:HX1] = np.where(inC[HY0:HY1, HX0:HX1], sa, AL[HY0:HY1, HX0:HX1])
+# skin grain + composite over the background fill (only in the area that was covered)
+tgt = np.zeros((H, W), bool); tgt[HY0:HY1, HX0:HX1] = U_AV23[HY0:HY1, HX0:HX1]
+a[tgt] = a[tgt] * (1 - AL[tgt][:, None]) + CL[tgt] * AL[tgt][:, None]
+handpx = tgt & (AL > 0.5)
+filled[handpx] = False
+
 # ---------- 4. avatar 1 (over the gold sidebar + left edge of the arm) ----------
 a1 = U_AV1
 ys, xs = np.where(a1)
