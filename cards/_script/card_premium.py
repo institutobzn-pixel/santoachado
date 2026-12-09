@@ -46,8 +46,10 @@ def rect(x0, y0, x1, y1):
 R_TIT = rect(212, 538, 1185, 664)
 R_LEFT = rect(206, 752, 724, 966) | rect(206, 966, 372, 1042)
 R_DATE = rect(752, 700, 1250, 898)
+R_HORA = rect(752, 948, 1075, 1088)
+HORA = os.environ.get('HORA', '19h30')
 R_DEST = rect(748, 1122, 1168, 1486)
-ERASE = R_TIT | R_LEFT | R_DATE | R_DEST
+ERASE = R_TIT | R_LEFT | R_DATE | R_HORA | R_DEST
 VALID = ~dilate(ERASE, 3)
 num = blur3(a * VALID[..., None], 6); den = blur1(VALID.astype(float), 6)
 smooth = np.where(den[..., None] > 0.05, num / np.maximum(den, 1e-9)[..., None], a)
@@ -87,7 +89,7 @@ grain = np.zeros((H, W))
 mn_, mx_ = orig.min(2), orig.max(2)
 MEGA = dilate((mn_ > 200) | ((orig[..., 0] > 160) & (orig[..., 1] < 100) & (orig[..., 2] < 100)) | (mx_ < 60), 8)
 filled = np.zeros((H, W), bool)
-for M in (R_TIT, R_LEFT, R_DATE, R_DEST):
+for M in (R_TIT, R_LEFT, R_DATE, R_HORA, R_DEST):
     U = dilate(M, 4)
     ys, xs = np.where(U)
     x0, x1, y0, y1 = max(xs.min() - 12, 0), min(xs.max() + 13, W), max(ys.min() - 12, 0), min(ys.max() + 13, H)
@@ -151,7 +153,8 @@ base = layer_text(base, [((218, t - c0), L, fl, (255, 255, 255, 255), 0) for t, 
 # date (keeps the model's "20h" below)
 fd = ImageFont.truetype(INTER_XB, 156)
 b0 = fd.getbbox('0')
-base = layer_text(base, [((766 - fd.getbbox(DATA[0])[0], 742 - b0[1]), DATA, fd, (0, 0, 0, 255), 3)], (4, 5), 3.5, 0.45)
+base = layer_text(base, [((766 - fd.getbbox(DATA[0])[0], 742 - b0[1]), DATA, fd, (0, 0, 0, 255), 3),
+                         ((766 - fd.getbbox(HORA[0])[0], 962 - b0[1]), HORA, fd, (0, 0, 0, 255), 3)], (4, 5), 3.5, 0.45)
 
 # highlight block in the outlined style (condensed like the model)
 fh = ImageFont.truetype(LIB_R, 110)
