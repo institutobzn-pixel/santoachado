@@ -1,0 +1,22 @@
+@font-face { font-family: PF9; src: url(pf900.woff2); }
+@font-face { font-family: DA; src: url(dance7.woff2); }
+@font-face { font-family: DM; font-weight: 400; src: url(dm4.woff2); }
+@font-face { font-family: DM; font-weight: 700; src: url(dm7.woff2); }
+:root { --p:#E83E8C; --ch:#FAD1E2; --c:#EFDBC0; --t:#1F1A17; --papel:#FBF7F2; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: DM, sans-serif; color: var(--t); position:relative; overflow:hidden; }
+.t { font-family: PF9, serif; line-height:1; font-variant-numeric: lining-nums; }
+.s { font-family: DA, cursive; line-height:1.1; }
+.d { font-family: DM, sans-serif; }
+.lab { font-weight:700; letter-spacing:6px; text-transform:uppercase; }
+.abs { position:absolute; }
+.c { left:0; right:0; text-align:center; }
+.pill { display:inline-block; font-weight:700; border-radius:80px; }
+.top { left:80px; right:80px; top:70px; display:flex; justify-content:space-between; font-weight:700; font-size:26px; letter-spacing:6px; }
+.foot { left:80px; right:80px; bottom:66px; display:flex; justify-content:space-between; align-items:flex-end; }
+.foot .h { font-size:28px; }
+.foot .s { font-size:40px; }
+.ph { border-radius:32px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; }
+.ph b { font-size:30px; letter-spacing:6px; }
+.ph span { font-size:26px; }
+.selo { border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
