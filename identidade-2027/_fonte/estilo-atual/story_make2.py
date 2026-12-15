@@ -100,10 +100,13 @@ if OBJ2:
     story.alpha_composite(o2, (int(os.environ.get('OBJ2_X', 640)), SH - o2.height - int(os.environ.get('OBJ2_BOTTOM', 30))))
 
 # title
+if not TITULO:
+    pass
 ts = 100
-while tw(TITULO, ImageFont.truetype(INTER_B, ts)) > 870: ts -= 1
+while TITULO and tw(TITULO, ImageFont.truetype(INTER_B, ts)) > 870: ts -= 1
 ft = ImageFont.truetype(INTER_B, ts); cp = ft.getbbox('P')
-story = layer_text(story, [((192 - ft.getbbox(TITULO[0])[0], 650 - cp[1]), TITULO, ft, (255, 255, 255, 255), 0)], (2, 3), 3, 0.35)
+if TITULO:
+    story = layer_text(story, [((192 - ft.getbbox(TITULO[0])[0], 650 - cp[1]), TITULO, ft, (255, 255, 255, 255), 0)], (2, 3), 3, 0.35)
 
 # left block
 ls_ = 52
@@ -124,7 +127,12 @@ if HEADER:
     hz = 132
     while tw(HEADER, ImageFont.truetype(INTER_XB, hz), 2) > 870: hz -= 2
     fz = ImageFont.truetype(INTER_XB, hz); bz = fz.getbbox('H')
-    story = layer_text(story, [((176 - fz.getbbox(HEADER[0])[0], 478 + (96 - (bz[3] - bz[1])) // 2 - bz[1]), HEADER, fz, (0, 0, 0, 255), 2)], (3, 4), 3, 0.3)
+    HL = HEADER.split('|')
+    if len(HL) > 1:
+        hz = 150
+        while max(tw(L, ImageFont.truetype(INTER_XB, hz), 2) for L in HL) > 870: hz -= 2
+        fz = ImageFont.truetype(INTER_XB, hz); bz = fz.getbbox('H')
+    story = layer_text(story, [((176 - fz.getbbox(L[0])[0], 478 + i * int(hz * 1.0) + (96 - (bz[3] - bz[1])) // 2 - bz[1]), L, fz, (0, 0, 0, 255), 2) for i, L in enumerate(HL)], (3, 4), 3, 0.3)
 
 # outlined highlight
 fh = ImageFont.truetype(LIB_R, int(os.environ.get('DEST_SIZE', 98))); ce = fh.getbbox('E')[1]
