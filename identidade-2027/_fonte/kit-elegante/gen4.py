@@ -62,16 +62,16 @@ def gsp(l, t, s): return f"<div class='abs' style='left:{l}px;top:{t}px'>{sp(s, 
 P = {}
 # ---------- POSTS 1080x1350 ----------
 WA = (90, 250, 900, 650, '24px')
-P['f-achado'] = (1080, 1350, AR, WA, 'flatlay.png', 'rgba(31,26,23,.22)',
+P['f-achado'] = (1080, 1350, AR, WA, 'rack1.jpg', 'rgba(31,26,23,.22)',
     pill('ACHADOS DA SEMANA', BK, AR, dot=GD) + outline(*WA) +
-    ptag(250, 330, 'R$15', -5) + ptag(590, 300, 'R$10', 4) + ptag(800, 465, 'R$12', -3) +
+    ptag(450, 640, 'R$15', -5) + ptag(650, 520, 'R$10', 4) + ptag(745, 390, 'R$12', -3) +
     C(925, f"<div class='sc' style='font-size:74px;color:{PK}'>achados da</div>") +
     C(990, f"<div class='hd' style='font-size:150px;color:{BK}'>Semana</div>") +
     gline(1152) +
-    C(1172, f"<div style='font-size:32px;font-weight:700;color:{BK};letter-spacing:1px'>blazer · tricô · bolsa — peças únicas</div>") + foot('rgba(31,26,23,.6)'))
+    C(1172, f"<div style='font-size:32px;font-weight:700;color:{BK};letter-spacing:1px'>tricôs, casacos e estampas · peças únicas</div>") + foot('rgba(31,26,23,.6)'))
 
 WN = (190, 200, 700, 700, '350px 350px 20px 20px')
-P['f-novidade'] = (1080, 1350, BK, WN, 'arara.png', 'rgba(201,162,74,.55)',
+P['f-novidade'] = (1080, 1350, BK, WN, 'rack3.jpg', 'rgba(201,162,74,.55)',
     pill('NOVIDADES NA ARARA', CH, BK) + outline(*WN[:4], '366px 366px 32px 32px') +
     gsp(96, 520, 44) + gsp(930, 640, 34) + gsp(120, 760, 26) + gsp(900, 470, 22) +
     C(930, f"<div class='sc' style='font-size:76px;color:{CH}'>chegou</div>") +
@@ -100,11 +100,11 @@ P['f-versiculo'] = (1080, 1350, BK, None, None, 'rgba(201,162,74,.55)',
     C(1045, f"<div class='sc' style='font-size:84px;color:{PK}'>em cada detalhe</div>") + foot('rgba(239,219,192,.7)'))
 
 WB = (270, 210, 540, 540, '4px')
-P['f-bastidores'] = (1080, 1350, PK, WB, 'presente.png', 'rgba(255,255,255,.6)',
+P['f-bastidores'] = (1080, 1350, PK, WB, 'thr1.jpg', 'rgba(255,255,255,.6)',
     pill('BASTIDORES', BK, CH) +
     f"<div class='abs' style='left:238px;top:178px;width:604px;height:720px;border:32px solid {AR};border-bottom-width:150px;border-radius:6px;box-shadow:0 24px 50px rgba(90,0,40,.35)'></div>" +
     f"<div class='abs gbg' style='left:470px;top:160px;width:140px;height:40px;transform:rotate(-4deg);opacity:.92'></div>" +
-    f"<div class='abs' style='left:238px;top:775px;width:604px;text-align:center' ><span class='sc' style='font-size:62px;color:{BK}'>chegou doação ♡</span></div>" +
+    f"<div class='abs' style='left:238px;top:775px;width:604px;text-align:center' ><span class='sc' style='font-size:62px;color:{BK}'>separando doações ♡</span></div>" +
     heart(860, 300, 56, CH, 14) + heart(160, 560, 44, BK, -12) + gsp(850, 700, 34) +
     C(935, f"<div class='sc' style='font-size:72px;color:{CH}'>por trás do</div>") +
     C(1000, "<div class='hd' style='font-size:150px'>Brechó</div>") +
@@ -124,7 +124,7 @@ call = (f"<div class='abs' style='left:250px;top:190px;width:580px;height:1080px
     "<div><div style='width:120px;height:120px;border-radius:50%;background:#FF3B30;display:flex;align-items:center;justify-content:center'>" + PHONE_ICON.format(s=60, r=135) + "</div><div style='margin-top:12px'>Recusar</div></div>"
     "<div><div style='width:120px;height:120px;border-radius:50%;background:#34C759;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(52,199,89,.3)'>" + PHONE_ICON.format(s=60, r=0) + "</div><div style='margin-top:12px'>Aceitar</div></div>"
     "</div></div>")
-P['f-convite'] = (1080, 1920, BK, CH_, 'flatlay.png', 'rgba(201,162,74,.55)',
+P['f-convite'] = (1080, 1920, BK, CH_, 'ph3.jpg', 'rgba(201,162,74,.55)',
     f"<div class='abs gbg' style='left:230px;top:170px;width:620px;height:1120px;border-radius:82px;z-index:-1;"
     f"-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.5)'></div>" +
     f"<div class='abs' style='left:442px;top:190px;width:196px;height:30px;background:{BK};border-radius:0 0 18px 18px'></div>" +
@@ -134,7 +134,7 @@ P['f-convite'] = (1080, 1920, BK, CH_, 'flatlay.png', 'rgba(201,162,74,.55)',
     row2(1660, [('Segunda', '14/12'), ('Ao vivo', '19h30')], GD, '#fff', 'rgba(201,162,74,.7)', vs=84) + foot(CH + 'AA', 60))
 
 WL = (70, 220, 940, 980, '28px')
-P['f-look'] = (1080, 1920, AR, WL, 'flatlay.png', 'rgba(31,26,23,.22)',
+P['f-look'] = (1080, 1920, AR, WL, 'fl1.jpg', 'rgba(31,26,23,.22)',
     pill('REELS', BK, AR, top=110, fs=24) + outline(*WL) + gsp(940, 1180, 40) + gsp(90, 1240, 28) +
     C(1250, f"<div class='sc' style='font-size:100px;color:{PK}'>look completo até</div>") +
     C(1335, f"<div class='hd' style='font-size:380px;letter-spacing:-10px;line-height:.92;color:{BK}'>R$20</div>") +
@@ -142,7 +142,7 @@ P['f-look'] = (1080, 1920, AR, WL, 'flatlay.png', 'rgba(31,26,23,.22)',
     cpill(1748, 'só peças do brechó', BK, AR, fs=28, star=GD) + foot('rgba(31,26,23,.55)', 44))
 
 WP = (70, 220, 940, 980, '470px 470px 28px 28px')
-P['f-pov'] = (1080, 1920, CH, WP, 'arara.png', 'rgba(31,26,23,.2)',
+P['f-pov'] = (1080, 1920, CH, WP, 'sb4.jpg', 'rgba(31,26,23,.2)',
     pill('REELS', BK, CH, top=110, fs=24) + outline(*WP[:4], '486px 486px 40px 40px', c=PK) +
     heart(940, 700, 56, PK, 14) + heart(80, 980, 44, BK, -10) +
     C(1260, f"<div class='sc' style='font-size:100px;color:{PK}'>pov: achei uma</div>") +
@@ -154,9 +154,9 @@ WC = (60, 200, 960, 1040, '28px')
 def mp(X, Y):  # coordenada da foto (1080x1350) -> janela
     s = max(WC[2] / 1080, WC[3] / 1350); oy = (1350 * s - WC[3]) / 2; ox = (1080 * s - WC[2]) / 2
     return int(WC[0] + X * s - ox), int(WC[1] + Y * s - oy)
-P['f-cinco'] = (1080, 1920, BK, WC, 'arara.png', 'rgba(201,162,74,.55)',
+P['f-cinco'] = (1080, 1920, BK, WC, 'thr4.jpg', 'rgba(201,162,74,.55)',
     pill('REELS', GD, BK, top=110, fs=24) + outline(*WC) +
-    ''.join(num(*mp(x, 440), i + 1) for i, x in enumerate([240, 470, 600, 710, 840])) +
+    ''.join(num(60 + x, 200 + y, i + 1) for i, (x, y) in enumerate([(505, 640), (580, 790), (650, 540), (745, 660), (865, 570)])) +
     C(1290, f"<div class='sc' style='font-size:100px;color:{PK}'>5 peças da</div>") +
     C(1390, "<div class='hd gold' style='font-size:150px;line-height:1;padding:0 10px'>live de amanhã</div>") +
     cpill(1730, 'segunda · 19h30', CH, BK, fs=28, star=PK) + foot('rgba(239,219,192,.6)', 44))
