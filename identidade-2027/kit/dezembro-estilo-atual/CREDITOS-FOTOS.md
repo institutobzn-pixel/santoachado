@@ -9,4 +9,4 @@ Sem roupas nas fotos, para não dar a entender que são peças do brechó.
 | Retirada 22 e 23/12 | sacolas (https://unsplash.com/photos/spP6LqxN0-g) | freestocks |
 | Retirada 22 e 23/12 | placa OPEN (images.unsplash.com/photo-1774161273570-c1e0ac436dee) | Tim Mossholder |
 
-Feirão R$3: sem fotos (só o desenho do bolo), a pedido da dona.
+Feirão R$3: sem fotos, com o megafone, a pedido da dona.
