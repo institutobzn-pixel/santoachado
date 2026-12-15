@@ -4,7 +4,7 @@ São só fotos de exemplo: troque pelas fotos reais do brechó no Canva (clicar 
 
 | Peça | Foto | Autor(a) |
 |---|---|---|
-| Achados da Semana | https://unsplash.com/photos/zFTSUkodDlU (arara com malhas) | Kamilla Isalieva |
+| Achados da Semana | https://unsplash.com/photos/TS--uNw-JqE (arara com malhas) | Alyssa Strohmann |
 | Novidade | https://unsplash.com/photos/qnKhZJPKFD8 (interior de boutique) | Clark Street Mercantile |
 | Bastidores | https://unsplash.com/photos/Fzde_6ITjkw (mãos escolhendo roupas) | Becca McHaffie |
 | Story amiga chamando | https://unsplash.com/photos/R6dSBkz32B8 (mulher rindo ao celular) | Ghen Mar Cuaño |
