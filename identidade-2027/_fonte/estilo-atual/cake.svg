@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="620" viewBox="0 0 600 620">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".35" stop-color="#f5c842"/><stop offset=".7" stop-color="#d49a12"/><stop offset="1" stop-color="#a8740a"/></linearGradient>
+  <linearGradient id="goldD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b030"/><stop offset="1" stop-color="#8a5e06"/></linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9cc8"/><stop offset=".6" stop-color="#f05a9e"/><stop offset="1" stop-color="#d42f7d"/></linearGradient>
+  <linearGradient id="drip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7fb6"/><stop offset="1" stop-color="#cf2b77"/></linearGradient>
+  <linearGradient id="sponge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#e9b768"/></linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff8fb"/><stop offset="1" stop-color="#f6cfe0"/></linearGradient>
+  <linearGradient id="jam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0313a"/><stop offset="1" stop-color="#a5121b"/></linearGradient>
+  <linearGradient id="crust" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3a95a"/><stop offset="1" stop-color="#a8692a"/></linearGradient>
+  <radialGradient id="straw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff6b70"/><stop offset=".6" stop-color="#e3242d"/><stop offset="1" stop-color="#8f0a12"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#2a0010" flood-opacity=".35"/></filter>
+  <clipPath id="face"><polygon points="70,300 545,285 545,485 70,500"/></clipPath>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z"/></symbol>
+ </defs>
+ <ellipse cx="300" cy="320" rx="290" ry="290" fill="url(#glow)"/>
+ <ellipse cx="305" cy="585" rx="250" ry="24" fill="#3a0018" opacity=".35" filter="url(#soft)"/>
+ <g filter="url(#ds)">
+  <!-- plate -->
+  <ellipse cx="305" cy="525" rx="292" ry="58" fill="url(#goldD)"/>
+  <ellipse cx="305" cy="515" rx="292" ry="56" fill="url(#gold)"/>
+  <ellipse cx="305" cy="512" rx="240" ry="40" fill="#fff4d0" opacity=".45"/>
+  <!-- crust (back, rounded side) -->
+  <path d="M420,185 Q565,200 545,285 L545,485 Q560,400 420,390 Z" fill="url(#crust)"/>
+  <!-- front cut face with layers -->
+  <g clip-path="url(#face)">
+   <rect x="60" y="270" width="500" height="240" fill="url(#sponge)"/>
+   <polygon points="70,372 545,357 545,384 70,399" fill="url(#cream)"/>
+   <polygon points="70,380 545,365 545,376 70,391" fill="url(#jam)" opacity=".9"/>
+   <polygon points="70,452 545,437 545,462 70,477" fill="url(#cream)"/>
+   <polygon points="70,459 545,444 545,455 70,470" fill="url(#jam)" opacity=".9"/>
+   <g fill="#c98a3c" opacity=".45">
+    <circle cx="140" cy="342" r="4"/><circle cx="230" cy="334" r="3"/><circle cx="330" cy="345" r="4"/><circle cx="420" cy="330" r="3"/><circle cx="500" cy="340" r="4"/>
+    <circle cx="170" cy="425" r="3"/><circle cx="270" cy="418" r="4"/><circle cx="370" cy="425" r="3"/><circle cx="470" cy="412" r="4"/>
+    <circle cx="120" cy="488" r="3"/><circle cx="300" cy="482" r="3"/><circle cx="440" cy="478" r="3"/>
+   </g>
+  </g>
+  <line x1="545" y1="285" x2="545" y2="485" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <!-- frosting drips over the front edge -->
+  <path d="M70,300 L545,285 L545,318 C535,318 532,332 522,332 C510,332 512,312 498,313 C484,314 488,350 470,350 C452,350 458,316 440,317 C420,318 428,336 408,337 C390,338 395,320 375,321 C352,322 362,362 338,362 C316,362 322,325 302,326 C282,327 290,344 268,345 C248,346 252,329 232,330 C210,331 218,370 194,370 C172,370 180,334 160,335 C140,336 146,352 126,353 C108,354 110,336 94,337 C80,338 84,350 70,346 Z" fill="url(#drip)"/>
+  <!-- top -->
+  <path d="M70,300 L420,185 Q565,200 545,285 Z" fill="url(#top)"/>
+  <path d="M70,300 L545,285" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  <!-- sprinkles -->
+  <g stroke-width="7" stroke-linecap="round">
+   <line x1="200" y1="262" x2="214" y2="256" stroke="#fff"/><line x1="260" y1="246" x2="266" y2="232" stroke="url(#gold)"/>
+   <line x1="310" y1="262" x2="324" y2="266" stroke="#fff"/><line x1="350" y1="232" x2="362" y2="226" stroke="#fff"/>
+   <line x1="430" y1="262" x2="442" y2="252" stroke="url(#gold)"/><line x1="480" y1="248" x2="492" y2="256" stroke="#fff"/>
+   <line x1="160" y1="283" x2="170" y2="273" stroke="url(#gold)"/><line x1="390" y1="272" x2="404" y2="270" stroke="#fff"/>
+  </g>
+  <!-- cream dollop + strawberry -->
+  <path d="M380,232 C360,232 352,212 370,204 C366,186 390,178 400,190 C410,176 438,184 432,202 C452,208 446,232 424,232 Z" fill="url(#cream)"/>
+  <path d="M404,214 C372,200 360,160 380,140 C396,124 420,128 430,140 C446,128 470,132 476,152 C484,178 450,206 404,214 Z" fill="url(#straw)"/>
+  <g fill="#ffe9a8" opacity=".85"><ellipse cx="398" cy="160" rx="3" ry="4.5"/><ellipse cx="420" cy="180" rx="3" ry="4.5"/><ellipse cx="446" cy="160" rx="3" ry="4.5"/><ellipse cx="410" cy="196" rx="3" ry="4.5"/><ellipse cx="438" cy="186" rx="3" ry="4.5"/><ellipse cx="460" cy="172" rx="3" ry="4.5"/></g>
+  <path d="M428,140 C418,118 400,118 392,126 C408,128 414,134 420,142 C410,128 426,112 446,118 C436,122 432,130 432,140 Z" fill="#2f9e44"/>
+  <path d="M430,138 C432,124 436,112 444,104" stroke="#2f7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="392" cy="156" rx="7" ry="12" fill="#fff" opacity=".45" transform="rotate(-25 392 156)"/>
+ </g>
+ <g fill="url(#gold)">
+  <use href="#spark" x="40" y="160" width="46" height="46"/>
+  <use href="#spark" x="520" y="120" width="56" height="56"/>
+  <use href="#spark" x="96" y="80" width="28" height="28"/>
+  <use href="#spark" x="545" y="360" width="30" height="30"/>
+ </g>
+</svg>
