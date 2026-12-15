@@ -61,6 +61,72 @@ def phone(l, t, w):
             f"<div style='position:absolute;left:18px;bottom:44px;background:rgba(255,255,255,.9);color:#1F1A17;font-size:19px;font-weight:700;padding:8px 14px;border-radius:16px'>separa pra mim ♡</div>"
             f"</div></div>")
 
+# ======== v3: fotos reais dentro de celular, etiquetas, números ========
+PHONE_ICON = "<svg viewBox='0 0 24 24' style='width:{s}px;height:{s}px;transform:rotate({r}deg)'><path fill='#fff' d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg>"
+def page_hole(w, h, photo, body, preview, hole, fade_top, fade_end, outside='#F9D3E3'):
+    l, t, hw, hh, r, rot = hole
+    bg = f"<img class='abs' src='img/{photo}' style='left:0;top:0;width:{w}px;height:{h}px;object-fit:cover'>" if preview else ""
+    holediv = (f"<div class='abs' style='left:{l}px;top:{t}px;width:{hw}px;height:{hh}px;border-radius:{r}px;transform:rotate({rot}deg);"
+               f"box-shadow:0 0 0 3000px {outside}'></div>")
+    frame = (f"<div class='abs' style='left:{l-16}px;top:{t-16}px;width:{hw+32}px;height:{hh+32}px;border-radius:{r+16}px;border:16px solid #1F1A17;"
+             f"transform:rotate({rot}deg);box-shadow:0 30px 60px rgba(184,25,95,.35);z-index:4'>"
+             f"<div style='position:absolute;left:50%;top:-2px;width:{hw*.32}px;margin-left:-{hw*.16}px;height:26px;background:#1F1A17;border-radius:0 0 18px 18px'></div></div>")
+    grad = (f"<div class='abs' style='left:0;right:0;top:{fade_top}px;height:{fade_end-fade_top}px;z-index:2;"
+            f"background:linear-gradient(180deg,rgba(232,62,140,0) 0%,rgba(232,62,140,.6) 50%,#E83E8C 100%)'></div>"
+            f"<div class='panel' style='top:{fade_end}px;z-index:2'></div>")
+    return (f"<!doctype html><html><head><meta charset='utf-8'><link rel='stylesheet' href='ele.css'>"
+            f"<style>html,body{{width:{w}px;height:{h}px;background:transparent}} .z5{{z-index:5}}</style></head>"
+            f"<body>{bg}{holediv}{grad}{frame}<div class='frame'></div>"
+            f"<img class='logo' src='logo.png' style='right:62px;top:62px;width:150px;height:150px;z-index:7'><div class='abs' style='inset:0;z-index:6'>{body}</div></body></html>")
+
+H = {}
+def scr(l, t, rot, html):  # conteúdo dentro da tela (mesma rotação do celular)
+    return f"<div class='abs z5' style='left:{l}px;top:{t}px;transform-origin:0 0;z-index:5'>{html}</div>"
+
+# Post Live: celular mostrando a live com roupas de verdade
+LH = (380, 100, 330, 600, 46, -4)
+cm = lambda n, t: f"<div style='display:inline-block;background:rgba(31,26,23,.55);color:#fff;font-size:20px;padding:8px 14px;border-radius:16px;margin-top:8px'><b>{n}</b> {t}</div><br>"
+H['e-t-live'] = (1080, 1350, 'arara.png', LH, (690, 790),
+    live_pill(txt='HOJE TEM LIVE') +
+    f"<div class='abs' style='left:{LH[0]}px;top:{LH[1]}px;width:{LH[2]}px;height:{LH[3]}px;transform:rotate({LH[5]}deg);z-index:5'>"
+    "<div style='position:absolute;left:18px;top:40px;background:#FF2D3F;color:#fff;font-weight:700;font-size:20px;letter-spacing:2px;padding:6px 14px;border-radius:8px'>● LIVE</div>"
+    "<div style='position:absolute;left:126px;top:40px;background:rgba(31,26,23,.5);color:#fff;font-weight:700;font-size:20px;padding:6px 12px;border-radius:8px'>👁 1,2 mil</div>"
+    "<div style='position:absolute;left:16px;bottom:24px;width:300px'>" + cm('Ana', 'quero o verde! 😍') + cm('Bia', 'separa pra mim ♡') + cm('Lu', 'tem tam. M?') + "</div>"
+    "</div>" +
+    heart(745, 300, 64, '#E83E8C', 12) + heart(790, 400, 46, '#FF6FAE', -10) + heart(760, 480, 34, '#E83E8C', 6) + heart(280, 220, 52, '#FF6FAE', -14) +
+    center(770, "<div class='sc' style='font-size:72px'>toda segunda</div>") +
+    center(840, "<div class='hd' style='font-size:140px'>Live Shop</div>") +
+    row(1000, [('Começa às', '19h30'), ('No', 'Instagram')], vsize=76) +
+    center(1150, f"<span class='pill c' style='font-size:24px;padding:16px 34px'>{sp(22)} ative o lembrete {sp(22)}</span>") + foot(), )
+
+# Story convite: amiga chamando
+CH = (250, 190, 580, 1080, 64, 0)
+H['e-story-convite'] = (1080, 1920, 'flatlay.png', CH, (1300, 1400),
+    f"<div class='abs' style='left:{CH[0]}px;top:{CH[1]}px;width:{CH[2]}px;height:{CH[3]}px;border-radius:{CH[4]}px;overflow:hidden;z-index:5'>"
+    "<div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,26,23,.72) 0%,rgba(31,26,23,.15) 38%,rgba(31,26,23,.1) 62%,rgba(31,26,23,.75) 100%)'></div>"
+    "<div style='position:absolute;left:0;right:0;top:70px;text-align:center'>"
+    "<div style='width:150px;height:150px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#FF8FC0,#E83E8C);border:5px solid #fff;display:flex;align-items:center;justify-content:center;font-family:PF9;font-size:80px;color:#fff'>A</div>"
+    "<div style='margin-top:22px;font-family:PF9;font-size:64px;color:#fff'>Amiga 💕</div>"
+    "<div style='margin-top:8px;font-size:28px;color:rgba(255,255,255,.85);letter-spacing:1px'>chamada de vídeo…</div></div>"
+    "<div style='position:absolute;left:40px;right:40px;top:470px;background:#fff;color:#1F1A17;border-radius:28px;padding:22px 26px;font-size:30px;font-weight:700;line-height:1.3;box-shadow:0 10px 30px rgba(0,0,0,.25)'>"
+    "Amiga, corre! 🛍️ A live do brechó começa às 19h30, tem peça linda por R$5!</div>"
+    "<div style='position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:space-around;text-align:center;color:#fff;font-size:24px;font-weight:700'>"
+    "<div><div style='width:120px;height:120px;border-radius:50%;background:#FF3B30;display:flex;align-items:center;justify-content:center'>" + PHONE_ICON.format(s=60, r=135) + "</div><div style='margin-top:12px'>Recusar</div></div>"
+    "<div><div style='width:120px;height:120px;border-radius:50%;background:#34C759;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(52,199,89,.3)'>" + PHONE_ICON.format(s=60, r=0) + "</div><div style='margin-top:12px'>Aceitar</div></div>"
+    "</div></div>" +
+    heart(120, 400, 70, '#E83E8C', -12) + heart(900, 560, 56, '#FF6FAE', 14) + heart(880, 300, 36, '#E83E8C', 8) +
+    center(1400, "<div class='sc' style='font-size:96px'>amiga, bora?</div>") +
+    center(1500, "<div class='hd' style='font-size:150px'>Live hoje</div>") +
+    row(1680, [('Segunda', '14/12'), ('Ao vivo', '19h30')], vsize=84) +
+    foot(60))
+
+# Achados da semana com etiquetas de preço
+def tag(l, t, price, r=0):
+    return (f"<div class='abs' style='left:{l}px;top:{t}px;transform:rotate({r}deg);z-index:6;display:flex;align-items:center'>"
+            f"<div style='width:0;height:0;border-top:30px solid transparent;border-bottom:30px solid transparent;border-right:26px solid #fff'></div>"
+            f"<div style='background:#fff;color:#E83E8C;font-family:PF9;font-size:44px;padding:4px 20px 4px 8px;border-radius:0 12px 12px 0;box-shadow:0 8px 20px rgba(184,25,95,.3)'>{price}</div></div>")
+
+
 P = {}
 def post(name, photo, body, fade=(560, 790), pos='50% 50%'):
     P[name] = (1080, 1350, photo, body, fade, pos)
@@ -89,12 +155,12 @@ post('e-t-live', None, live_pill(txt='HOJE TEM LIVE') + phone(380, 120, 300) +
     row(950, [('Começa às', '19h30'), ('No', 'Instagram')], vsize=84) +
     center(1118, f"<span class='pill c' style='font-size:24px;padding:16px 34px'>{sp(22)} ative o lembrete {sp(22)}</span>") + foot(), fade=(620, 780))
 
-post('e-t-achado', 'flatlay.png', label_pill('ACHADO DA SEMANA') +
-    "<div class='seal' style='right:70px;top:470px;width:250px;height:250px'><div class='lab' style='font-size:22px;letter-spacing:4px'>só</div><div style='font-family:PF9;font-size:96px;line-height:.95'>R$10</div></div>" +
-    center(720, "<div class='sc' style='font-size:76px'>achado da</div>") +
+post('e-t-achado', 'flatlay.png', label_pill('ACHADOS DA SEMANA') +
+    tag(330, 300, 'R$15', -6) + tag(640, 330, 'R$10', 4) + tag(860, 470, 'R$12', -4) +
+    center(720, "<div class='sc' style='font-size:76px'>achados da</div>") +
     center(800, "<div class='hd' style='font-size:150px'>Semana</div>") +
-    center(980, "<div style='font-size:36px;font-weight:700;letter-spacing:1px'>Blazer de alfaiataria · tam. M</div>") +
-    center(1080, f"<span class='pill w' style='font-size:24px;padding:16px 34px'>{sp(22)} peça única, corre! {sp(22)}</span>") + foot())
+    center(980, "<div style='font-size:36px;font-weight:700;letter-spacing:1px'>blazer, tricô e bolsa · peças únicas</div>") +
+    center(1080, f"<span class='pill w' style='font-size:24px;padding:16px 34px'>{sp(22)} corre que é peça única {sp(22)}</span>") + foot())
 
 post('e-t-novidade', 'arara.png', label_pill('NOVIDADES NA ARARA') +
     center(700, "<div class='sc' style='font-size:76px'>chegou</div>") +
@@ -139,21 +205,18 @@ def reel(name, photo, script, big, sub, pos='50% 25%'):
         center(1680, f"<span class='pill c' style='font-size:28px;padding:18px 38px'>{sp(24)} {sub} {sp(24)}</span>") +
         foot(70), pos=pos)
 
-reel('e-reel-look', 'flatlay.png', 'look completo', 'até R$20', 'só peças do brechó')
+tall('e-reel-look', 'flatlay.png', label_pill('REELS', top=120, fs=24) +
+    center(1150, "<div class='sc' style='font-size:100px'>look completo até</div>") +
+    center(1230, "<div class='hd' style='font-size:400px;letter-spacing:-12px;line-height:1;text-shadow:0 20px 50px rgba(120,0,50,.35)'>R$20</div>") +
+    center(1690, f"<span class='pill c' style='font-size:30px;padding:18px 40px'>{sp(26)} só peças do brechó {sp(26)}</span>") + foot(70), fade=(860, 1130))
 reel('e-reel-pov', 'arara.png', 'pov: achei uma', 'camisa de seda<br>por R$10', 'assista até o final')
-tall('e-reel-cinco', None, label_pill('REELS', top=120, fs=24) +
-    center(200, "<div class='hd' style='font-size:700px;line-height:1;color:#E83E8C;text-shadow:0 24px 50px rgba(184,25,95,.25)'>5</div>") +
-    ''.join(hanger(150 + i*160, 1000 - (i%2)*30, 150, ['#B8195F','#E83E8C'][i%2], 6, (-6 + i*3)) for i in range(5)) +
-    center(1270, "<div class='sc' style='font-size:100px'>5 peças da</div>") +
-    center(1370, "<div class='hd' style='font-size:130px;line-height:1'>live de amanhã</div>") +
-    center(1680, f"<span class='pill c' style='font-size:28px;padding:18px 38px'>{sp(24)} segunda · 19h30 {sp(24)}</span>") + foot(70), fade=(1150, 1330))
+tall('e-reel-cinco', 'arara.png', label_pill('REELS', top=120, fs=24) + "<div class='abs' style='left:202px;top:330px;width:76px;height:76px;border-radius:50%;background:#fff;color:#E83E8C;font-family:PF9;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,25,95,.35);z-index:6'>1</div><div class='abs' style='left:432px;top:330px;width:76px;height:76px;border-radius:50%;background:#fff;color:#E83E8C;font-family:PF9;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,25,95,.35);z-index:6'>2</div><div class='abs' style='left:562px;top:330px;width:76px;height:76px;border-radius:50%;background:#fff;color:#E83E8C;font-family:PF9;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,25,95,.35);z-index:6'>3</div><div class='abs' style='left:672px;top:380px;width:76px;height:76px;border-radius:50%;background:#fff;color:#E83E8C;font-family:PF9;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,25,95,.35);z-index:6'>4</div><div class='abs' style='left:802px;top:330px;width:76px;height:76px;border-radius:50%;background:#fff;color:#E83E8C;font-family:PF9;font-size:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(184,25,95,.35);z-index:6'>5</div>" +
+    center(1250, "<div class='sc' style='font-size:100px'>5 peças da</div>") +
+    center(1350, "<div class='hd' style='font-size:140px;line-height:1'>live de amanhã</div>") +
+    center(1680, f"<span class='pill c' style='font-size:28px;padding:18px 38px'>{sp(24)} segunda · 19h30 {sp(24)}</span>") + foot(70))
 
-tall('e-reel-volunt', None, label_pill('REELS', top=120, fs=24) +
-    heart(290, 330, 500, '#E83E8C') + heart(240, 280, 110, '#FF6FAE', -14) + heart(780, 300, 80, '#B8195F', 12) + heart(760, 820, 60, '#FF6FAE', 10) +
-    center(580, "<div class='sc' style='font-size:92px;color:#fff'>obrigada!</div>") +
-    center(1270, "<div class='sc' style='font-size:100px'>um dia de</div>") +
-    center(1370, "<div class='hd' style='font-size:150px;line-height:1'>Voluntária</div>") +
-    center(1680, f"<span class='pill c' style='font-size:28px;padding:18px 38px'>{sp(24)} quem faz acontecer ♡ {sp(24)}</span>") + foot(70), fade=(1150, 1330))
+
+
 
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'preview'
@@ -162,5 +225,10 @@ if __name__ == '__main__':
         pv = mode == 'preview'
         fn = k + ('-pv' if pv else '-ov') + '.html'
         open(os.path.join(D, fn), 'w').write(page(w, h, photo, body, pv, *fade, pos=pos))
+        args.append(f"{fn}:{w}:{h}")
+    for k, (w, h, photo, hole, fade, body) in H.items():
+        pv = mode == 'preview'
+        fn = k + ('-pv' if pv else '-ov') + '.html'
+        open(os.path.join(D, fn), 'w').write(page_hole(w, h, photo, body, pv, hole, *fade))
         args.append(f"{fn}:{w}:{h}")
     print(' '.join(args))
