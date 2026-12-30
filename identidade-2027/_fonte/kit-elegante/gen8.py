@@ -38,11 +38,11 @@ def T(top, html, pad=90):
 
 def page(w, h):
     if h < 1400:
-        q = dict(lt=58, L=120, tt=205, tf=56, dv=350, vt=385, vf=31, rt=525, rf=22, mt=572, mf=25, ft=712, ff=46, ht=762, hs=.6, bt=1172, bf=25)
+        q = dict(lt=66, L=132, lr=66, tt=128, tf=60, dv=290, vt=330, vf=32, rt=480, rf=22, mt=530, mf=25, ft=672, ff=48, ht=728, hs=.68, bt=1194, bf=25)
     else:
-        q = dict(lt=150, L=170, tt=370, tf=70, dv=560, vt=610, vf=39, rt=840, rf=26, mt=905, mf=31, ft=1090, ff=58, ht=1150, hs=.7, bt=1615, bf=31)
-    body = (dust(w, h, h + 7, 110) + star(120, q['tt'] + 10, 30) + star(905, q['lt'] + 60, 24) + star(110, q['ft'] + 40, 22) + star(920, q['ht'] + 120, 28) +
-        f"<img class='abs' src='logo.png' style='left:{540-q['L']//2}px;top:{q['lt']}px;width:{q['L']}px;height:{q['L']}px;border-radius:50%'>" +
+        q = dict(lt=150, L=160, lr=72, tt=340, tf=74, dv=540, vt=590, vf=40, rt=810, rf=26, mt=875, mf=31, ft=1080, ff=60, ht=1150, hs=.8, bt=1712, bf=31)
+    body = (dust(w, h, h + 7, 110) + star(120, q['tt'] + 10, 30) + star(150, q['lt'] + 20, 24) + star(110, q['ft'] + 40, 22) + star(920, q['ht'] + 120, 28) +
+        f"<img class='abs' src='logo.png' style='right:{q['lr']}px;top:{q['lt']}px;width:{q['L']}px;height:{q['L']}px;border-radius:50%'>" +
         T(q['tt'], f"<div style='font-family:PF9;font-size:{q['tf']}px;line-height:1.12;color:{BK}'><span class='gold' style='padding:0 3px'>Gratidão</span> pelo ano<br>que se encerra!</div>") +
         divider(q['dv']) +
         T(q['vt'], f"<div style='font-family:PFI;font-style:italic;font-size:{q['vf']}px;line-height:1.36;color:{BK}'>“Ora, o Deus de esperança vos encha de todo o gozo e paz em crença, para que abundeis em esperança pela virtude do Espírito Santo.”</div>", 110) +
